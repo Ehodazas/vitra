@@ -42,10 +42,18 @@ if (revealEls.length && !reduced && 'IntersectionObserver' in window) {
   const vh = innerHeight;
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -12% 0px' });
-  revealEls.forEach(el => { if (el.getBoundingClientRect().top < vh * 0.9) el.classList.add('in'); io.observe(el); });
+  }), { rootMargin: '0px 0px 5% 0px' });
+  revealEls.forEach(el => { if (el.getBoundingClientRect().top < vh) el.classList.add('in'); io.observe(el); });
   document.documentElement.classList.add('reveal-ready');
 }
+
+// Below-the-fold images stay loading="lazy" in HTML (first screen wins), then fetch in the background
+// right after load so they are already there when the visitor scrolls. Skipped on Save-Data.
+addEventListener('load', () => {
+  if (navigator.connection?.saveData) return;
+  const go = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300);
+}, { once: true });
 
 // Colour swatches: recolour the hero frame or a product render (clip-path wipe), keep links in sync.
 document.addEventListener('click', e => {

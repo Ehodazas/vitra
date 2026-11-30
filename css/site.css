@@ -155,7 +155,7 @@ th { text-align: left; font-weight: 600; }
 caption { text-align: left; }
 
 /* Image reveal masks: JS adds .reveal-ready to <html>; without JS everything is visible */
-.reveal-ready [data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s var(--ease); }
+.reveal-ready [data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--ease); }
 .reveal-ready [data-reveal="up"] { clip-path: inset(100% 0 0 0); }
 .reveal-ready [data-reveal="left"] { clip-path: inset(0 0 0 100%); }
 .reveal-ready [data-reveal].in { clip-path: inset(0 0 0 0); }
