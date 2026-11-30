@@ -125,7 +125,7 @@ function seriesPage(s) {
   const mat = MATERIALS[s.material];
   const related = PROJECTS.filter(p => p.material === s.material).slice(0, 3);
   const others = SERIES.filter(x => x.id !== s.id);
-  return `<!--${JSON.stringify({ title: `${s.name} – ${s.kind.toLowerCase()} | VITRA`, description: `${s.name}: ${s.lead} Spalvos, techniniai duomenys ir konfigūratorius.`, nav: 'langai', styles: ['css/catalog.css'] })}-->
+  return `<!--${JSON.stringify({ title: `${s.name} – ${s.kind.replace(/^Mediniai|^Aliuminio/, w => w.toLowerCase())} | VITRA`, description: `${s.name} – ${s.lead[0].toLowerCase()}${s.lead.slice(1)} Spalvos, techniniai duomenys ir konfigūratorius.`, nav: 'langai', styles: ['css/catalog.css'] })}-->
 <nav class="wrap crumbs" aria-label="Kelias"><a href="langai.html">Langai</a> <span aria-hidden="true">/</span> <span aria-current="page">${s.name}</span></nav>
 <section class="wrap pp" aria-labelledby="h1" data-series="${s.id}">
   <div class="pp-media">
