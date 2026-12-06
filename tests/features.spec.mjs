@@ -515,3 +515,35 @@ test.describe('hero colour hand-off @hero', () => {
     await expect(page.locator('.hero-copy .lead')).not.toContainText('[DEMO]');
   });
 });
+
+// ---------- Persistence: reload and Back (2026-12 regression) ----------
+test.describe('configuration persistence @config-handoff', () => {
+  test('changes survive reload and browser Back, no console errors', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+    await page.goto('konfiguratorius.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('konfiguratorius.html');
+    await page.getByTestId('cfg-w').fill('1600');
+    const pick = v => page.locator('label.choice').filter({ has: page.locator(`input[value="${v}"]`) }).click();
+    await pick('aliuminis'); await pick('ral9005');
+    await page.locator('label.choice').filter({ has: page.locator('input[name="s"][value="2"]') }).click();
+    const price = sp(await page.getByTestId('cfg-price').textContent());
+    await page.reload();
+    await expect(page.getByTestId('cfg-w')).toHaveValue('1600');
+    await expect(page.locator('input[name="c"][value="ral9005"]')).toBeChecked();
+    expect(sp(await page.getByTestId('cfg-price').textContent())).toBe(price);
+    await page.getByTestId('cfg-to-quote').first().click();
+    await expect(page.getByTestId('quote-config')).toContainText('1600 ×');
+    await page.goBack();
+    await expect(page).toHaveURL(/konfiguratorius\.html/);
+    await expect(page.getByTestId('cfg-w')).toHaveValue('1600');
+    await expect(page.locator('input[name="m"][value="aliuminis"]')).toBeChecked();
+    await expect(page.locator('[data-sash]')).toHaveCount(2);
+    expect(sp(await page.getByTestId('cfg-price').textContent())).toBe(price);
+    await page.goto('projektai.html');
+    await expect(page.getByTestId('band-summary')).toContainText('1600 ×');
+    expect(errors).toEqual([]);
+  });
+});
