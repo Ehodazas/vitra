@@ -490,3 +490,28 @@ test.describe('hero CTA @hero', () => {
     await expect(page.locator('.door-choice')).toContainText('Aura');
   });
 });
+
+// ---------- Hero colour → configurator → quote (2026-12) ----------
+test.describe('hero colour hand-off @hero', () => {
+  const COLOURS = [['balta', 'Balta RAL 9016'], ['antracitas', 'Antracito plėvelė RAL 7016'], ['azuolas', 'Auksinio ąžuolo plėvelė']];
+  COLOURS.forEach(([id, name], i) => {
+    test(`hero swatch "${id}" carries into configurator and quote`, async ({ page }) => {
+      const { range } = await import('../js/pricing.js');
+      await page.goto('./');
+      await page.locator('[data-target="hero"]').getByTestId('swatch').nth(i).click();
+      await expect(page.getByTestId('hero-cta')).toHaveAttribute('href', new RegExp(`c=${id}`));
+      await page.getByTestId('hero-cta').click();
+      await expect(page.locator(`input[name="c"][value="${id}"]`)).toBeChecked();
+      const expected = range(estimate({ ...DEFAULT, c: id }));
+      expect(sp(await page.getByTestId('cfg-price').textContent())).toBe(sp(expected));
+      await page.getByTestId('cfg-to-quote').click();
+      await expect(page.getByTestId('quote-config')).toContainText(name);
+      await expect(page.locator('input[name="konfiguracija"]')).toHaveValue(new RegExp(`Spalva: ${name}`));
+      expect(sp(await page.locator('input[name="orientacine_kaina"]').inputValue())).toContain(sp(expected));
+    });
+  });
+  test('hero lead has no duplicate [DEMO] tag', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('.hero-copy .lead')).not.toContainText('[DEMO]');
+  });
+});

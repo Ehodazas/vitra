@@ -66,6 +66,9 @@ document.addEventListener('click', e => {
   const hex = btn.dataset.hex;
   if (group.dataset.target === 'hero') {
     document.querySelector('[data-testid="hero-frame"]')?.style.setProperty('--frame', hex);
+    // Carry the chosen frame colour into the configurator (PVC colour ids).
+    const cta = document.querySelector('[data-testid="hero-cta"]');
+    if (cta && btn.dataset.colour) cta.setAttribute('href', `konfiguratorius.html?m=pvc&c=${encodeURIComponent(btn.dataset.colour)}`);
     return;
   }
   const scope = group.closest('.sb, [data-series]') || document;
