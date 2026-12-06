@@ -92,3 +92,12 @@
 .po-name { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
 @media (min-width: 800px) { .pp-others { grid-template-columns: 1fr 1fr; } }
 .pp-specs, .pp-related, .pp-others, .cat-types, .m-details, #palyginimas, .door-2, .door-3, .door-note, .sr-2, .sr-3 { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+
+.door-choice { padding-block: var(--s6); border-top: 1px solid var(--line); }
+.door-choice h2 { font-size: var(--step-3); margin-bottom: var(--s5); }
+.dc-grid { display: grid; gap: var(--s5); margin-bottom: var(--s4); }
+.dc-item { background: var(--surface); border: 1px solid var(--line); padding: var(--s5); }
+.dc-item h3 { margin-bottom: var(--s3); }
+.dc-item h3 a { color: var(--ink); }
+.dc-item p { margin: 0; }
+@media (min-width: 800px) { .dc-grid { grid-template-columns: 1fr 1fr; } }

@@ -3,14 +3,10 @@
   <h1 id="h1" class="hero-h1">Langai ir durys, pagaminti jūsų namui</h1>
   <div class="hero-copy">
     <p class="lead">PVC, medienos ir aliuminio langai bei durys. Gaminame pagal išmatuotas angas ir sumontuojame patys <span class="demo">[DEMO]</span>.</p>
-    <ul class="hero-entries">
-      <li><a class="entry" href="langai.html" data-testid="entry-langai">
-        <img src="assets/img/thumb-langai-160.webp" width="160" height="160" alt="" decoding="async">
-        <span><span class="entry-name">Langai</span><span class="muted">Norma · Silva · Lumen</span></span></a></li>
-      <li><a class="entry" href="durys.html" data-testid="entry-durys">
-        <img src="assets/img/thumb-durys-160.webp" width="160" height="160" alt="" decoding="async">
-        <span><span class="entry-name">Durys</span><span class="muted">Lauko, terasos, balkono</span></span></a></li>
-    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-cta" href="konfiguratorius.html" data-testid="hero-cta">Susikomplektuoti langą</a>
+      <a class="arrow-link" href="uzklausa.html#forma">Užsakyti matavimą</a>
+    </div>
   </div>
   <div class="hero-window">
     <div class="frame" data-testid="hero-frame" style="--frame:#F4F4F0">
@@ -34,12 +30,20 @@
       </div>
     </div>
   </div>
+    <ul class="hero-entries" aria-label="Produktai">
+      <li><a class="entry" href="langai.html" data-testid="entry-langai">
+        <img src="assets/img/thumb-langai-160.webp" width="160" height="160" alt="" decoding="async">
+        <span><span class="entry-name">Langai</span><span class="muted">Norma · Silva · Lumen</span></span></a></li>
+      <li><a class="entry" href="durys.html" data-testid="entry-durys">
+        <img src="assets/img/thumb-durys-160.webp" width="160" height="160" alt="" decoding="async">
+        <span><span class="entry-name">Durys</span><span class="muted">Lauko, terasos, balkono</span></span></a></li>
+    </ul>
 </section>
 
 <section class="section wrap series" aria-labelledby="sistemos">
   <div class="series-head">
     <h2 id="sistemos">Trys langų sistemos</h2>
-    <p>Pasirinkite rėmo spalvą – langas persidažys čia pat.</p>
+    <p>Pasirinkite rėmo spalvą ir pamatysite, kaip atrodys langas.</p>
     <a class="arrow-link" href="langai.html">Visi langai ir palyginimas</a>
   </div>
   <div class="series-band">
@@ -51,7 +55,7 @@
   <div class="wrap band-grid">
     <div class="band-types">
       <h2 id="kaina">Kaina pagal jūsų angą</h2>
-      <p>Pasirinkite atidarymo tipą arba įrašykite matmenis – konfigūratorius parodys brėžinį ir orientacinę kainą su visu skaičiavimu.</p>
+      <p>Pasirinkite atidarymo tipą arba įrašykite matmenis – konfigūratorius parodys brėžinį, orientacinę kainą ir kaip ji apskaičiuota.</p>
       <ul class="type-grid"><!--TYPES--></ul>
     </div>
     <form class="teaser" action="konfiguratorius.html" method="get" data-testid="hero-form" novalidate>

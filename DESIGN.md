@@ -12,6 +12,7 @@
 | Feature | Behaviour | Data | Test tag |
 |---|---|---|---|
 | Navigation | Langai · Durys · Konfigūratorius · Projektai · Kontaktai + CTA; mobile menu (Esc, focus return), current page, skip link | – | @navigation |
+| Hero CTA | „Susikomplektuoti langą“ → konfigūratorius; mobile order H1 → lead → CTA → window/swatches → entries; CTA fully visible at 360×640 and 1366×768 | – | @hero |
 | Catalogue | langai.html (3 window series, opening types, materials table), durys.html (3 door lines), product page per window series: swatches recolour the render (aria-pressed), specs, profile section, „Konfigūruoti“ preset | `js/products.js` [DEMO] | @catalog |
 | Configurator | as v1: mm inputs + steppers, material, colour, opening per sash, glazing, qty; scale drawing + 1,75 m figure; URL + localStorage | `js/catalog.js` [DEMO] | @configurator |
 | Price estimate | as v1, unchanged formula and breakdown | `js/pricing.js` [DEMO] | @pricing |
@@ -65,6 +66,7 @@
 index · langai · langai-norma · langai-silva · langai-lumen · durys · konfiguratorius · projektai · uzklausa (Kontaktai) · privatumas · saltiniai · 404 · medziagos (forward)
 
 ## Decisions log
+- 2026-12-06 – Audit fixes: hero CTA + mobile order, Terra vs Aura guidance on durys.html, light copy pass (H1 unchanged).
 - 2026-11-24 – v1 drawing set built and published (GitHub Pages).
 - 2026-11-24 – v2 redesign: direction B (catalogue) + A's swatches/transitions – user decision. Kept: configurator, pricing, hand-off, quote honesty, filters, tests.
 - 2026-11-24 – Real Formspree submission deferred: endpoint intentionally unconfigured (user).

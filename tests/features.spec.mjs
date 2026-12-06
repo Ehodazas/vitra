@@ -446,3 +446,47 @@ test.describe('motion @motion', () => {
     await expect(page.getByTestId('hero-frame')).toHaveAttribute('style', /--frame:\s*#3B4045/i);
   });
 });
+
+// ---------- Hero CTA (2026-12 audit) ----------
+test.describe('hero CTA @hero', () => {
+  const VPS = [[360, 640, true], [390, 844, true], [768, 1024, true], [1366, 768, false], [1440, 900, false]];
+  for (const [w, h, mobile] of VPS) {
+    test(`${w}x${h}: CTA fully visible, no horizontal scroll, order correct`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile });
+      const page = await ctx.newPage();
+      await page.goto('./');
+      const cta = page.getByTestId('hero-cta');
+      await expect(cta).toHaveText('Susikomplektuoti langą');
+      const box = await cta.boundingBox();
+      expect(box.y, 'CTA top').toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height, 'CTA bottom inside first screen').toBeLessThanOrEqual(h);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      const top = s => page.locator(s).first().evaluate(el => el.getBoundingClientRect().top);
+      if (mobile && w < 900) {
+        expect(await top('.hero-h1')).toBeLessThan(await top('.hero-copy .lead'));
+        expect(await top('[data-testid=hero-cta]')).toBeLessThan(await top('.hero-window'));
+        expect(await top('.hero-window')).toBeLessThan(await top('.hero-entries'));
+      }
+      // CTA must not be covered by the window illustration
+      const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('[data-testid=hero-cta]') !== null, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+      expect(hit, 'CTA not overlapped').toBe(true);
+      await ctx.close();
+    });
+  }
+
+  test('CTA opens the configurator with drawing and price', async ({ page }) => {
+    await page.goto('./');
+    await page.getByTestId('hero-cta').click();
+    await expect(page).toHaveURL(/konfiguratorius\.html/);
+    await expect(page.getByTestId('cfg-elev').locator('svg')).toBeVisible();
+    await expect(page.getByTestId('cfg-price')).not.toHaveText('—');
+  });
+
+  test('doors page explains Terra vs Aura', async ({ page }) => {
+    await page.goto('durys.html');
+    await expect(page.locator('.door-choice .dc-item')).toHaveCount(2);
+    await expect(page.locator('.door-choice')).toContainText('Terra');
+    await expect(page.locator('.door-choice')).toContainText('Aura');
+  });
+});

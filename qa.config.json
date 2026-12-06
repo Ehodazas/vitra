@@ -14,6 +14,7 @@
   ],
   "requiredFeatures": [
     "@navigation",
+    "@hero",
     "@catalog",
     "@configurator",
     "@pricing",

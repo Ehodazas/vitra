@@ -146,3 +146,22 @@
 .entry .muted { overflow-wrap: anywhere; }
 .sb h3 a { display: inline-flex; align-items: center; min-height: 44px; }
 .entry .muted { font-size: 0.875rem; }
+
+/* Hero CTA + order: H1, lead, CTA, window, entries (2026-12 audit) */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+.btn-cta { min-height: 52px; padding: 0 26px; font-size: 1.0625rem; }
+.hero-copy .lead { margin-bottom: var(--s4); }
+.hero-entries { margin-top: 0; }
+@media (max-width: 899px) {
+  .hero { gap: var(--s4); padding-top: var(--s4); }
+  .hero-copy { order: 2; }
+  .hero-window { order: 3; margin-top: var(--s3); }
+  .hero-entries { order: 4; }
+}
+@media (min-width: 900px) {
+  .hero { grid-template-rows: auto auto 1fr; row-gap: var(--s5); }
+  .hero-h1 { padding-top: var(--s6); }
+  .hero-copy { grid-row: 2; align-self: start; }
+  .hero-entries { grid-column: 1 / 6; grid-row: 3; align-self: end; padding-right: var(--s3); }
+  .hero-window { grid-row: 1 / 4; }
+}
